@@ -73,7 +73,7 @@ We benchmarked ClauseGuard across three realistic vendor invoices with the scrip
 
 ### 1. How the Agent Performed (Before vs. After)
 
-Latency disclosure: the latency row is simulated (token-proportional sleeps in `llm.py`, fixed 8–42 ms tool sleeps in `tools.py`, off with `--no-latency`) and comes from one sample run, so it moves a little each time you run it. Every other row is exact and comes out the same on every run.
+Latency disclosure: every millisecond figure in this post comes from the simulated offline harness, not only the latency row below. That includes the conversation durations in the table under it, the 377.97ms figure, and the millisecond figures shown in the trace waterfalls and screenshots (token-proportional sleeps in `llm.py`, fixed 8–42 ms tool sleeps in `tools.py`, off with `--no-latency`). These timings come from one sample run, so they move a little each time you run it. Accuracy, span, call, error, and token rows are exact and come out the same on every run. The cost rows are estimates at `gpt-4o-mini` list rates, not exact billed amounts.
 
 Counted from `sentry-sdk==3.1.0` spans across all 3 invoices (reference model: `gpt-4o-mini` with exact `tiktoken` counts):
 
